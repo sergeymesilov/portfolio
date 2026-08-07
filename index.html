@@ -1,12 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Sergey Mesilov — Work breakdown</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <style>
   :root{
     --paper:#EDEEE9; --card:#FFF; --ink:#14161B; --muted:#63676E;
@@ -24,11 +25,10 @@
   a:focus-visible,button:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
 
   /* lang switch */
-  .langbar{position:sticky;top:0;z-index:10;background:rgba(237,238,233,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
-  .langbar .wrap{display:flex;justify-content:flex-end;align-items:center;height:46px}
   #lang{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;
     background:none;border:1px solid var(--rule);border-radius:4px;padding:6px 12px;cursor:pointer;color:var(--ink)}
   #lang:hover{border-color:var(--mark);color:var(--mark)}
+  .toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px}
 
   header.wrap{padding:64px 24px 6px}
   .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -51,6 +51,7 @@
   .sec-intro{max-width:66ch;margin:16px 0 0;color:#2C2F36}
   .sec-intro p{margin:0 0 12px}
   .watch{margin-top:16px;font-size:14.5px}
+  .watch.stack-links{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 
   .frags{margin-top:0;position:relative}
   .frag{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:0 32px;align-items:start}
@@ -110,609 +111,541 @@
     .story,.featured{padding:24px 20px} .media.vertical{max-width:100%}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  :root{--tocw:270px}
+  .page{margin-left:var(--tocw);width:calc(100% - var(--tocw));min-width:0}
+  .toc{position:fixed;left:0;top:0;bottom:0;width:var(--tocw);z-index:8;padding:26px 18px 28px 24px;background:rgba(237,238,233,.96);backdrop-filter:blur(6px);border-right:0;overflow:auto}
+  .toc-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:18px;margin:0}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc li{margin:0}
+  .toc a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:7px 8px;border:0;border-radius:5px;color:var(--muted);font-size:13px;line-height:1.32}
+  .toc a:hover{background:rgba(255,255,255,.58);color:var(--ink)}
+  .toc a.active{background:var(--card);color:var(--ink);box-shadow:inset 2px 0 0 var(--mark)}
+  .toc-num{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--mark);padding-top:2px}
+  .toc-label{min-width:0}
+  section[id]{scroll-margin-top:16px}
+  .case-kicker{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .frag-body > p{margin:8px 0 0;color:#2C2F36;font-size:15px}
+  .media-caption{margin:-6px 0 0!important;font-size:12px!important;color:var(--muted)!important}
+  @media (max-width:980px){
+    :root{--tocw:230px}
+    .toc{padding-left:16px;padding-right:12px}
+  }
+  @media (max-width:760px){
+    .page{margin-left:0;width:100%;min-width:0}
+    .toc{position:static;width:auto;margin:18px 24px 0;padding:16px 14px;background:var(--card);border:0;border-radius:6px;max-height:none}
+    .toc-title{font-size:16px}
+    .toc-head{margin-bottom:8px}
+    .toc ol{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+    .toc a{padding:6px}
+    section[id]{scroll-margin-top:16px}
+  }
+  @media (max-width:520px){.toc ol{grid-template-columns:1fr}}
+
+.frag-part + .frag-part{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-
-<div class="langbar"><div class="wrap"><button id="lang" type="button">РУССКИЙ</button></div></div>
-
-<header class="wrap">
-  <div class="eyebrow" data-ru="Разбор работ · Август 2026">Work breakdown · August 2026</div>
-  <h1 data-ru="Что именно я делал в этих роликах">What I actually did in these edits</h1>
-  <div class="lede">
-    <p data-ru="В анкете были ссылки на готовые ролики. Здесь отдельные моменты с таймкодами: что на экране, зачем это там и как собрано.">My application had links to finished videos. Here are individual moments with timecodes: what is on screen, why it is there, and how it was built.</p>
-    <p data-ru="Шесть проектов: экспертные ролики на английском и русском, документальная серия для благотворительного фонда, влог и вертикальные ролики для e-commerce.">Six projects: expert-led videos in English and Russian, a documentary series for a charity foundation, a vlog, and vertical videos for e-commerce.</p>
-  </div>
-  <div class="principles">
-    <div><b data-ru="Один продукт, а не склейка">One piece, not a patchwork</b><span data-ru="В каждом ролике я держу единую картинку: грейд, типографику и темп — так, чтобы он читался как одна работа, а не как набор разных решений.">In every video I hold one consistent look — grade, typography, pacing — so it reads as a single piece rather than a set of separate decisions.</span></div>
-    <div><b data-ru="Генерация, которая не выглядит генерацией">Generated, but not obviously so</b><span data-ru="Генеративный визуал я собираю так, чтобы он не считывался как генерация: естественный свет, обычная фактура, ничего, что отталкивает зрителя от кадра.">I build generated visuals so they don't read as generated: natural light, ordinary texture, nothing that pushes the viewer out of the frame.</span></div>
-    <div><b data-ru="Экран делится, разговор не прерывается">A split screen keeps the person in frame</b><span data-ru="Там, где объяснение важнее лица, графика забирает половину кадра, а спикер остаётся в другой — объяснение и человек идут параллельно, а не по очереди.">Where the explanation matters more than the face, graphics take half the frame and the speaker keeps the other — explanation and person run in parallel, not in turns.</span></div>
-  </div>
-  <div class="meta">
-    <span data-ru="Сергей Месилов — постпродакшн полного цикла">Sergey Mesilov — full-cycle post-production</span>
-    <span>Premiere Pro · After Effects</span>
-  </div>
-</header>
-
-<main>
-
+<nav aria-label="Page sections" class="toc"><div class="toc-head"><div class="toc-title" data-ru="Оглавление">Contents</div><button id="lang" type="button">РУССКИЙ</button></div><ol><li><a data-target="sec-00" href="#sec-00"><span class="toc-num">00</span><span class="toc-label" data-ru="«Представьте, что вы попали в тишину»">“Imagine you fall into silence”</span></a></li><li><a data-target="sec-01" href="#sec-01"><span class="toc-num">01</span><span class="toc-label" data-ru="Самая покупаемая золотая монета в России">The most-bought gold coin in Russia</span></a></li><li><a data-target="sec-02" href="#sec-02"><span class="toc-num">02</span><span class="toc-label" data-ru="Золото в 2025: покупать или ждать?">Gold in 2025: buy or wait?</span></a></li><li><a data-target="sec-03" href="#sec-03"><span class="toc-num">03</span><span class="toc-label" data-ru="Как на самом деле устроен бизнес в Саудовской Аравии">How business really works in Saudi Arabia</span></a></li><li><a data-target="sec-04" href="#sec-04"><span class="toc-num">04</span><span class="toc-label" data-ru="Пять ошибок при открытии счёта">Five mistakes when opening a bank account</span></a></li><li><a data-target="sec-05" href="#sec-05"><span class="toc-num">05</span><span class="toc-label" data-ru="Открыть компанию в Дубае за 7 дней">Opening a company in Dubai in 7 days</span></a></li><li><a data-target="sec-06" href="#sec-06"><span class="toc-num">06</span><span class="toc-label" data-ru="Дети после кохлеарной имплантации">Children after cochlear implantation</span></a></li><li><a data-target="sec-07" href="#sec-07"><span class="toc-num">07</span><span class="toc-label" data-ru="Отзыв клиента и вертикальные ролики">A customer testimonial and vertical videos</span></a></li><li><a data-target="sec-08" href="#sec-08"><span class="toc-num">08</span><span class="toc-label" data-ru="Моушн-графика и генерации">Motion graphics and AI-generated visuals</span></a></li><li><a data-target="sec-09" href="#sec-09"><span class="toc-num">09</span><span class="toc-label" data-ru="День на типичном рационе россиянина">A day on a typical Russian diet</span></a></li><li><a data-target="sec-10" href="#sec-10"><span class="toc-num">10</span><span class="toc-label" data-ru="Как собирается long-form">How long-form is built</span></a></li></ol></nav>
+<div class="page"><header class="wrap">
+<div class="eyebrow" data-ru="Разбор работ · Август 2026">Work breakdown · August 2026</div>
+<h1 data-ru="Что именно я делал в этих роликах">What I actually did in these edits</h1>
+<div class="lede">
+<p data-ru="Проекты: экспертные ролики на английском и русском, документальная серия для благотворительного фонда, влог и вертикальные ролики для e-commerce.">Projects: expert-led videos in English and Russian, a documentary series for a charity foundation, a vlog, and vertical videos for e-commerce.</p>
+</div>
+<div class="principles">
+<div><b data-ru="Один продукт, а не склейка">One piece, not a patchwork</b><span data-ru="В каждом ролике я держу единую картинку: покрас, типографику и темп — так, чтобы он читался как одна работа, а не как набор разных решений.">In every video I hold one consistent look — grade, typography, pacing — so it reads as a single piece rather than a set of separate decisions.</span></div>
+<div><b data-ru="Генерация, которая не выглядит генерацией">AI-generated, but not obviously so</b><span data-ru="Материал из нейросетей довожу до естественного, реалистичного вида, чтобы ничего не отталкивало">I refine AI-generated material to a natural, realistic look so nothing feels off-putting.</span></div>
+<div><b data-ru="Когда снимать нечего">When there is nothing to shoot</b><span data-ru="Часть проектов приходит без материала: продукта ещё нет, локация недоступна, стока по теме не существует. В таких случаях я собираю предметный ряд и среду с нуля и вписываю их в снятый кадр.">Some projects arrive with no usable material: the product does not exist yet, the location is unavailable, or there is no relevant stock. In those cases I build the objects and environment from scratch and composite them into the filmed frame.</span></div></div>
+<div class="meta">
+<span data-ru="Сергей Месилов — постпродакшн полного цикла">Sergey Mesilov — full-cycle post-production</span>
+<span>Premiere Pro · After Effects</span>
+</div>
+</header><main>
 <!-- FEATURED -->
-<section class="wrap noline first">
-  <div class="featured">
-    <div class="eyebrow" data-ru="Начну с одного фрагмента">Start with one fragment</div>
-    <h3 style="margin-top:14px;font-size:22px" data-ru="«Представьте, что вы попали в тишину»">"Imagine you fall into silence"</h3>
-    <div class="media"><video src="media/silence.mp4" poster="media/silence.jpg" muted loop playsinline preload="metadata" controls></video></div>
-    <dl>
-      <dt data-ru="На экране">On screen</dt><dd data-ru="Наушники, мужчина в толпе, глаз крупно, лицо, которое ищет источник звука. Одна сцена без разрывов.">Headphones, a man in a crowd, an eye in close-up, a face searching for a sound that isn't there. One unbroken sequence.</dd>
-      <dt data-ru="Зачем">Why</dt><dd data-ru="Специалист просит зрителя представить себя на месте ребёнка с потерей слуха. Сцена не иллюстрирует эту просьбу, а выполняет её: зритель проходит через состояние сам.">The specialist asks the viewer to imagine being a child who cannot hear. The sequence doesn't illustrate that request — it carries it out: the viewer goes through the state himself.</dd>
-      <dt data-ru="Сделано">Built</dt><dd data-ru="Весь видеоряд сгенерирован и анимирован, саунд-дизайн собран под сцену — в эпизоде о потере слуха звук несёт основную нагрузку.">The entire visual track is generated and animated; the sound design was built for this scene — in an episode about hearing loss, sound carries the weight.</dd>
-    </dl>
-  </div>
-</section>
 
 <!-- 01 SAUDI -->
-<section class="wrap noline">
-  <div class="sec-head"><div class="sec-num">01</div><div>
-    <h2 data-ru="Как на самом деле устроен бизнес в Саудовской Аравии">How business really works in Saudi Arabia</h2>
-    <p class="sec-meta" data-ru="Connect Group · экспертный long-form · английский · 16 мин">Connect Group · expert long-form · English · 16 min</p>
-  </div></div>
-  <div class="sec-intro">
-    <p data-ru="Качественного материала по Саудовской Аравии в открытом доступе почти нет — ни городов, ни людей, ни деловой среды. Всё, что вы увидите ниже, пришлось искать, генерировать и оживлять вручную.">There is almost no usable stock footage of Saudi Arabia — not the cities, not the people, not the business environment. Everything below had to be sourced, generated and animated by hand.</p>
-  </div>
-    <div class="frags-head">
-    <p class="watch"><a href="https://youtu.be/vXEGT889lis" data-ru="Смотреть ролик целиком">Watch the full video</a></p>
-  </div>
-  <div class="frags">
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/ksa-1228.mp4" poster="media/ksa-1228.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">12:28</div>
-      <h3 data-ru="Откуда берутся стереотипы">Where the stereotypes come from</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Красный фон, три плашки с иконками медиа. По мере перечисления каждая покрывается трещинами, со звуком.">A red field, three panels with media icons. As the speaker lists them, each cracks — with sound.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Спикер разбирает представления, которые не выдерживают проверки. Разбитая плашка передаёт его отношение точнее, чем формулировка.">He is dismantling assumptions that don't survive scrutiny. A cracked panel carries his attitude more precisely than the wording does.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Анимация и саунд-дизайн в After Effects.">Animation and sound design in After Effects.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/ksa-0129.mp4" poster="media/ksa-0129.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">01:29 · 01:51</div>
-      <h3 data-ru="Оживлённые фотографии Эр-Рияда">Riyadh photographs, brought to life</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Городские панорамы с движением: транспорт, свет заката, лёгкое движение камеры.">City panoramas with motion: traffic, sunset light, a slow camera move.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Статичная фотография читается как заглушка. Движение задаёт ролику дорогой тон с первых секунд — впечатление о бюджете складывается до того, как спикер скажет что-то по существу.">A still photograph reads as a placeholder. Motion sets an expensive tone from the first seconds — the impression of budget forms before the speaker says anything of substance.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Фотографии анимированы нейросетями и приведены к общему грейду.">Photographs animated with neural tools and matched to the overall grade.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/ksa-0000.mp4" poster="media/ksa-0000.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">00:00</div>
-      <h3 data-ru="Флаг проходит сквозь кадр">A flag moves through the frame</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Спикер отделён от фона, флаг проходит между ним и студией.">The speaker is separated from the background; the flag passes between him and the set.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Вырезание и композитинг в After Effects.">Keying and compositing in After Effects.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/ksa-0630.mp4" poster="media/ksa-0630.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">06:30</div>
-      <h3 data-ru="Код, который успевают отсканировать">A code people can actually scan</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Ноутбук с записью консультации и объёмный QR-код рядом со спикером. Ноутбук уходит через прозрачность, код остаётся в кадре.">A laptop showing a recorded consultation and a dimensional QR code beside the speaker. The laptop fades out; the code stays in frame.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Зрителю нужно время достать телефон. Ноутбук отдаёт контекст и уходит, код держится до конца мысли.">The viewer needs time to reach for a phone. The laptop delivers context and leaves; the code holds until the point is finished.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="3D-сцена, переход и вывод собраны в After Effects.">3D scene, transition and hold built in After Effects.</dd>
-      </dl>
-      </div>
-    </div>
-
-  </div>
-</section>
 
 <!-- 02 GOLD 2025 -->
-<section class="wrap">
-  <div class="sec-head"><div class="sec-num">02</div><div>
-    <h2 data-ru="Золото в 2025: покупать или ждать">Gold in 2025: buy or wait</h2>
-    <p class="sec-meta" data-ru="UVI Gold · коммерческий YouTube · монтаж, графика, композитинг">UVI Gold · commercial YouTube · editing, graphics, compositing</p>
-  </div></div>
-  <div class="sec-intro">
-  </div>
-    <div class="frags-head">
-    <p class="watch"><a href="https://youtu.be/OVBcPx7nzIA" data-ru="Смотреть ролик целиком">Watch the full video</a></p>
-  </div>
-  <div class="frags">
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/gold25-open.mp4" poster="media/gold25-open.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">00:00 – 00:20</div>
-      <h3 data-ru="Первые двадцать секунд">The first twenty seconds</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Часы во всю заднюю стену за спикером. Через четыре секунды из-за его спины выходят четыре слитка — 20, 50, 100 и 1000 граммов. Ещё через три — реальный график цены за грамм.">A clock face across the back wall behind the speaker. Four seconds later, four bars emerge from behind him — 20, 50, 100 and 1000 grams. Three seconds after that, a real price-per-gram chart.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Спикер начинает с того, что за десять лет грамм подорожал вчетверо. Часы дают время, слитки — единицу, график — подтверждение цифры, которую иначе пришлось бы принимать на слово.">He opens by saying the price per gram quadrupled in ten years. The clock gives time, the bars give the unit, the chart gives proof of a figure the viewer would otherwise take on trust.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Композитинг в After Effects: часы и слитки вписаны в снятый кадр вручную, свет и глубина подобраны под сцену, слитки проходят за спикером.">Compositing in After Effects: the clock and the bars are placed into the filmed frame by hand, light and depth matched to the set, the bars passing behind the speaker.</dd>
-      </dl>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- 03 GOLD COIN -->
-<section class="wrap">
-  <div class="sec-head"><div class="sec-num">03</div><div>
-    <h2 data-ru="Самая покупаемая золотая монета в России">The most-bought gold coin in Russia</h2>
-    <p class="sec-meta" data-ru="UVI Gold · коммерческий YouTube · монтаж, графика, композитинг">UVI Gold · commercial YouTube · editing, graphics, compositing</p>
-  </div></div>
-  <div class="sec-intro">
-    <p data-ru="Ролик открывается не спикером, а данными: миллионы монет, десятки тонн золота — и переворот, что всё это не в хранилище центробанка, а на руках у людей.">The video opens on data rather than on the host: millions of coins, tonnes of gold — and the reversal that none of it sits in a central bank vault.</p>
-  </div>
-    <div class="frags-head">
-    <p class="watch"><a href="https://youtu.be/oxA-tPb7f64" data-ru="Смотреть ролик целиком">Watch the full video</a></p>
-  </div>
-  <div class="frags">
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/coin-open.mp4" poster="media/coin-open.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">00:00 – 00:20</div>
-      <h3 data-ru="Вступление">The opening</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Монеты летят в объёме вокруг спикера, проходя и перед ним, и за ним. Дальше — цифра на весь кадр поверх хранилища, затем фасад центрального банка расходится на слои, и следом монета крупно.">Coins fall in three-dimensional space around the speaker, passing both in front of and behind him. Then a figure fills the frame over a vault, the central bank facade separates into layers, and the coin arrives in close-up.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Спикер говорит, что золото хранится не в центробанке, а у людей. Фраза строится на отрицании, а отрицание трудно показать — разрезанное здание даёт зрителю образ вместо абстракции.">He says the gold is not in the central bank but in people's hands. The line is built on a negation, and negations are hard to show — a building coming apart gives the viewer an image instead of an abstraction.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Композитинг и анимация в After Effects. В прорезях здания намеренно оставлена видимость альфа-канала.">Compositing and animation in After Effects. The alpha channel is deliberately left visible in the cuts through the building.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/coin-0128.mp4" poster="media/coin-0128.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">01:28</div>
-      <h3 data-ru="Таймлайн">The timeline</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Год выпуска и первый тираж на горизонтальной оси.">The year of issue and the size of the first run on a horizontal axis.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="История монеты — место, где такие ролики обычно теряют зрителя. Ось держит хронологию вместо голоса.">History is where videos like this usually lose people. The axis carries the chronology so the voice doesn't have to.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Анимация целиком в After Effects.">Animated entirely in After Effects.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/coin-0235.mp4" poster="media/coin-0235.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">02:35 – 02:44</div>
-      <h3 data-ru="Параллакс без склеек">Parallax with no cuts</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Клейма двух монетных дворов крупно, с параллаксом. Передний слой уходит, остаётся монета, следом появляется расшифровка сокращений.">The mint marks of two mints in close-up, with parallax. The front layer moves away, the coin remains, then the abbreviations are spelled out.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Зритель успевает рассмотреть клейма, а потом получает подпись — в том же порядке, в каком объясняют.">The viewer gets to examine the marks first and read the labels second — the order in which explanation actually works.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Один непрерывный проход в After Effects, без монтажных стыков: движение, смена слоёв и появление текста живут внутри одного куска.">One continuous pass in After Effects with no edits: the move, the layer change and the text all live inside a single shot.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/coin-0454.mp4" poster="media/coin-0454.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">04:54</div>
-      <h3 data-ru="Царапины на слитке">Scratches on the bar</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Поверхность золотого слитка с потёртостями и следами.">The surface of a gold bar with wear and marks.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Слиток в кадре — графика. Потёртости отличают объект от иконки: зритель принимает его за снятый предмет и не выпадает из сцены.">The bar is a graphic. The wear is what separates an object from an icon: the viewer takes it for a filmed thing and stays in the scene.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Фактура и блики собраны в After Effects под свет студии.">Texture and highlights built in After Effects to match the studio light.</dd>
-      </dl>
-      </div>
-    </div>
-
-  </div>
-</section>
 
 <!-- 04 DUBAI COMPANY -->
-<section class="wrap">
-  <div class="sec-head"><div class="sec-num">04</div><div>
-    <h2 data-ru="Открыть компанию в Дубае за 7 дней">Opening a company in Dubai in 7 days</h2>
-    <p class="sec-meta" data-ru="Connect Group · пошаговый explainer · русский">Connect Group · step-by-step explainer · Russian</p>
-  </div></div>
-  <div class="sec-intro">
-    <p data-ru="Все генерации в этом ролике — не плоские картинки с зумом. Каждое изображение через карту глубины превращается в трёхмерную сетку, и движение делает 3D-камера в After Effects, поэтому параллакс настоящий.">None of the generated images in this video are flat pictures with a zoom. Each one is turned into a 3D mesh through a depth map, and the movement comes from a 3D camera in After Effects — so the parallax is real.</p>
-  </div>
-    <div class="frags-head">
-    <p class="watch"><a href="https://youtu.be/cnskKt9QiLU" data-ru="Смотреть ролик целиком">Watch the full video</a></p>
-  </div>
-  <div class="frags">
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/dxb-open.mp4" poster="media/dxb-open.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">00:00 – 00:24</div>
-      <h3 data-ru="Вступление">The opening</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Башня с вывеской «Бизнес» рядом с небоскрёбом, кабинет с видом на город, где один в костюме стоит опустив голову, а второй откинулся в кресле, силуэт у панорамного окна на рассвете. Камера идёт в объёме каждой сцены.">A tower with a "Business" sign beside a skyscraper; an office over the city where one man in a suit stands with his head down and another reclines in a chair; a silhouette at a window at sunrise. The camera moves through the depth of each scene.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Спикер говорит о деньгах, потерянных на посредниках. Сцены дают этому расстановку сил, которую слышно, но не видно.">The speaker talks about money lost to intermediaries. The scenes give that a balance of power you can hear but not see.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Изображения сгенерированы, затем через карту глубины превращены в трёхмерную сетку — движение делает 3D-камера в After Effects.">The images are generated, then converted into 3D meshes via depth maps — the movement is a 3D camera in After Effects.</dd>
-      </dl>
-      </div>
-    </div>
-
-            <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/dxb-0157.mp4" poster="media/dxb-0157.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">01:57 – 02:00</div>
-      <h3 data-ru="Вопрос второй и карта свободных зон">Question two and the map of free zones</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Титул со второй цифрой, следом карта города под наклоном: цветом проступают зоны свободной торговли — сначала одна, следом остальные.">A title card carrying the number two, then a tilted city map with the free-trade zones appearing in colour — one first, then the rest.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Ролик обещал пошаговую инструкцию, и нумерованные титулы держат обещание на виду. Дальше спикер объясняет разницу между свободной зоной и материком: пока зоны не отмечены, это два слова, а на карте видно, что их десятки и разбросаны они по всему городу.">The video promised a step-by-step guide, and the numbered titles keep that promise visible. Then the speaker explains the difference between a free zone and the mainland: unmarked, that is two words; on the map you see there are dozens, scattered across the whole city.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Разметка и анимация в After Effects.">Mapping and animation in After Effects.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/dxb-0515.mp4" poster="media/dxb-0515.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">05:15 – 05:25</div>
-      <h3 data-ru="Карта резидента">The resident ID</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Карточка выезжает рядом со спикером, разворачивается в объёме и приходит на весь кадр.">The card slides out beside the speaker, rotates in space and fills the frame.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Документ, ради которого зритель и смотрит раздел. Сначала он появляется рядом с говорящей, потом занимает экран целиком — переход от разговора к предмету.">This is the document the section exists for. It first appears next to the speaker, then takes the screen — a move from conversation to object.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="3D-вращение и приближение анимированы в After Effects.">3D rotation and push-in animated in After Effects.</dd>
-      </dl>
-      </div>
-    </div>
-
-  </div>
-</section>
 
 <!-- 05 FIVE MISTAKES -->
-<section class="wrap">
-  <div class="sec-head"><div class="sec-num">05</div><div>
-    <h2 data-ru="Пять ошибок при открытии счёта">Five mistakes when opening a bank account</h2>
-    <p class="sec-meta" data-ru="Connect Group · экспертный ролик · русский">Connect Group · expert-led video · Russian</p>
-  </div></div>
-  <div class="sec-intro">
-    <p data-ru="Весь ролик держится на разделённом экране: слева графика, справа спикер. Объяснение и человек идут параллельно, поэтому разговор не прерывается ни разу.">The whole video runs on a split screen: graphics on the left, the speaker on the right. Explanation and person run in parallel, so the conversation is never interrupted.</p>
-  </div>
-    <div class="frags-head">
-    <p class="watch"><a href="https://youtu.be/25Kplhl0I2k" data-ru="Смотреть ролик целиком">Watch the full video</a></p>
-  </div>
-  <div class="frags">
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/mis-0004.mp4" poster="media/mis-0004.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">00:04</div>
-      <h3 data-ru="Компания есть, счёта нет">A company, but no account</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Слева человек на фоне города с галочкой «компания открыта», справа интерфейс банка с крестом на подписи «банковский счёт».">On the left, a man against the city skyline with a tick beside "company registered"; on the right, a banking interface with a cross beside "bank account".</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Ролик держится на разрыве: компанию открыли, а деньги принимать нечем. Галочка и крест в одном кадре ставят проблему за секунду.">The video runs on a gap: the company exists but there is nowhere to receive money. A tick and a cross in one frame state the problem in a second.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Человек сгенерирован и анимирован, интерфейс и разметка собраны в After Effects.">The man is generated and animated; the interface and layout are built in After Effects.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/mis-0013.mp4" poster="media/mis-0013.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">00:13</div>
-      <h3 data-ru="Одни и те же ошибки">The same mistakes, again and again</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Слева круговая стрелка поверх кадра с человеком, схватившимся за голову, снизу заголовок. Справа спикер.">On the left, a circular arrow over a shot of a man holding his head, with a heading below. On the right, the speaker.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Замкнутый круг — это и есть обещание ролика: ошибки повторяются, поэтому их перечисляют.">The closed loop is the promise of the video: these mistakes repeat, which is why they are worth listing.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Раскладка на две половины и анимация в After Effects.">Split layout and animation in After Effects.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/mis-0056.mp4" poster="media/mis-0056.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">00:56</div>
-      <h3 data-ru="Кто стоит за банком">Who stands behind the bank</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Логотип банка, под ним два банка-учредителя со знаком «плюс», всё поверх приглушённого кадра.">A bank logo with its two founding banks and a plus sign below, over a muted background shot.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Спикер объясняет, кто стоит за банком, который советует. Логотипы вместо названий на слух — вопрос доверия закрывается за две секунды.">The speaker explains who owns the bank she is recommending. Logos instead of spoken names close the trust question in two seconds.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Раскладка и анимация в After Effects, человек на фоне сгенерирован и анимирован.">Layout and animation in After Effects; the person in the background is generated and animated.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/mis-0313.mp4" poster="media/mis-0313.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">03:13 – 03:20</div>
-      <h3 data-ru="Код, который успевают отсканировать">A code people can actually scan</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="От спикера — к 3D-ноутбуку с записью консультации и объёмному QR-коду. Затем фон уходит, а код остаётся рядом со спикером.">From the speaker to a 3D laptop showing a recorded consultation and a dimensional QR code. Then the background clears and the code stays beside her.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Сканировать код за две секунды никто не успевает. Ноутбук отдаёт контекст, потом уходит, а код остаётся висеть, пока зритель достаёт телефон.">Nobody scans a code in two seconds. The laptop supplies context and then leaves; the code stays up while the viewer reaches for a phone.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="3D-сцена, переход и вывод собраны в After Effects.">3D scene, transition and hold built in After Effects.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/mis-0453.mp4" poster="media/mis-0453.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">04:53 – 04:57</div>
-      <h3 data-ru="Сходится">It matches</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Слева зелёные галочки: заявленная и внесённая сумма совпадают, страна клиентов и страна платежей совпадают.">On the left, green ticks: the declared and deposited amounts match; the clients' country and the payments' country match.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Ошибка пятая — про расхождение слов и документов. Совпадающие пары показывают норму, от которой отсчитывается ошибка.">The fifth mistake is about a mismatch between what you say and what your documents show. Matching pairs establish the norm the mistake departs from.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Анимация в After Effects.">Animated in After Effects.</dd>
-      </dl>
-      </div>
-    </div>
-
-  </div>
-</section>
 
 <!-- 06 PRAVMIR -->
-<section class="wrap">
-  <div class="sec-head"><div class="sec-num">06</div><div>
-    <h2 data-ru="Дети после кохлеарной имплантации">Children after cochlear implantation</h2>
-    <p class="sec-meta" data-ru="Благотворительный фонд · серия из двух роликов · сквозные герои">Charity foundation · two-part series · recurring subjects</p>
-  </div></div>
-  <div class="sec-intro">
-    <p data-ru="Серия для фонда: одни и те же дети проходят через оба ролика — сначала с сурдопедагогом, затем с нейропсихологом. Единый визуальный и монтажный стандарт на обе части.">A series for a foundation: the same children run through both videos — first with a speech specialist, then with a neuropsychologist. One visual and editorial standard across both parts.</p>
-  </div>
-    <div class="frags-head">
-    <p class="watch"><a href="https://youtu.be/A3EdlbmL2_A" data-ru="Нейропсихолог">Neuropsychologist</a> · <a href="https://youtu.be/pWBREtNx04Q" data-ru="Почему ребёнок молчит">Why a child stays silent</a></p>
-  </div>
-  <div class="frags">
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/prv-0017.mp4" poster="media/prv-0017.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc" data-ru="00:17 · нейропсихолог">00:17 · neuropsychologist</div>
-      <h3 data-ru="Садится быстрее любого другого">It runs down faster than anyone else's</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Две батарейки рядом: одна заряжена, вторая почти пуста и потёрта.">Two batteries side by side: one charged, one nearly empty and worn.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Специалист говорит про постоянное напряжение нервной системы. Абстракция про ресурс становится предметом, который зритель считывает мгновенно.">The specialist is describing constant strain on the nervous system. An abstraction about resources becomes an object the viewer reads instantly.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Генерация и анимация.">Generated and animated.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/prv-0221.mp4" poster="media/prv-0221.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc" data-ru="02:21 · нейропсихолог">02:21 · neuropsychologist</div>
-      <h3 data-ru="Разряженный повербанк">A dead power bank</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Повербанк с красным индикатором, из разъёма идёт дым.">A power bank with a red indicator, smoke rising from the port.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Ресурс тратится не на слух, а на попытку понять. Разряженное устройство даёт этому образ, который считывается без объяснений.">The resource is spent not on hearing but on trying to understand. A drained device gives that an image that needs no explanation.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Устройство сгенерировано; появление, движение камеры и дым анимированы вручную в After Effects.">The device is generated; the entrance, the camera move and the smoke are animated by hand in After Effects.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/prv-1101.mp4" poster="media/prv-1101.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc" data-ru="11:01–11:14 · почему ребёнок молчит">11:01–11:14 · why a child stays silent</div>
-      <h3 data-ru="Два сценария">Two scenarios</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Схема с развилкой: от диагноза два пути — ждать или заниматься, — и оба ведут к импланту.">A branching diagram: from diagnosis, two paths — wait or start therapy — both leading to the implant.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Специалист разбирает частое заблуждение: что до операции заниматься не нужно. Развилка показывает обе ветки одновременно, поэтому выбор виден целиком, а не по очереди со слов.">The specialist is dismantling a common belief: that therapy can wait until after surgery. The fork shows both branches at once, so the choice is visible whole rather than in sequence.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Схема собрана и анимирована в After Effects. Тема тревожная, поэтому графика сдержанная: единственный оценочный акцент — цвет на двух ветках.">Built and animated in After Effects. The subject is anxious ground, so the graphics stay restrained: the only judgement is the colour on the two branches.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/prv-1342.mp4" poster="media/prv-1342.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc" data-ru="13:42–13:52 · нейропсихолог">13:42–13:52 · neuropsychologist</div>
-      <h3 data-ru="Это нормально">This is normal</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Девушка на улице, ребёнок дома, ещё одна девушка, мужчина — все с имплантами, в обычной жизни. Один непрерывный блок.">A young woman on the street, a child at home, another woman, a man — all with implants, all in ordinary life. One unbroken block.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Финал снимает тревогу родителей: имплант показан не как медицинский прибор, а как деталь внешности. Разные возраст и внешность — часть решения: зритель находит в кадре кого-то похожего на себя.">The ending lifts the parents' anxiety: the implant is shown as part of a person's appearance, not as a medical device. The range of ages and looks is part of the decision — everyone finds someone like themselves.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Весь видеоряд сгенерирован и анимирован.">The entire visual track is generated and animated.</dd>
-      </dl>
-      </div>
-    </div>
-
-  </div>
-</section>
 
 <!-- 07 VLOG -->
-<section class="wrap">
-  <div class="sec-head"><div class="sec-num">07</div><div>
-    <h2 data-ru="День на типичном рационе">A day on the average diet</h2>
-    <p class="sec-meta" data-ru="Влог · канал о здоровье, 730 тыс. подписчиков · 26 мин">Vlog · health channel, 730K subscribers · 26 min</p>
-  </div></div>
-  <div class="sec-intro">
-    <p data-ru="День от первого лица: супермаркет, завтрак дома, кофейня с живыми людьми в кадре, фастфуд, тренировка на улице, ужин. Внутри свободного формата — жёсткая повторяющаяся структура, и именно она держит двадцать шесть минут.">A first-person day: supermarket, breakfast at home, a coffee shop with real people in frame, fast food, an outdoor workout, dinner. Inside the loose format there is a strict repeating structure, and that is what holds twenty-six minutes together.</p>
-  </div>
-    <div class="frags-head">
-    <p class="watch"><a href="https://youtu.be/eXA7Qt-TkgA" data-ru="Смотреть ролик целиком">Watch the full video</a></p>
-  </div>
-  <div class="frags">
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/vlog-0010.mp4" poster="media/vlog-0010.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">00:10</div>
-      <h3 data-ru="Вспышка из будущего">A flash-forward</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Оверлей видоискателя поверх кадра с турника: уголки, счётчик, батарея. Картинка обесцвечена и отличается от остального ролика.">A camcorder viewfinder overlay on a shot at the pull-up bar: frame corners, a counter, a battery icon. The image is desaturated and unlike the rest of the video.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Эта сцена случится через семнадцать минут. В открытии она даёт обещание, а сниженное качество помечает её как «оттуда». На 16:53 та же сцена приходит чистой.">This scene happens seventeen minutes later. In the opening it works as a promise, and the degraded look marks it as coming from elsewhere. At 16:53 the same scene arrives clean.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/vlog-grade.mp4" poster="media/vlog-grade.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">—</div>
-      <h3 data-ru="Один день, одна картинка">One day, one look</h3>
-      <dl>
-        <dt data-ru="Съёмка">Shot</dt><dd data-ru="День снят в куче мест и в разное время — двор, вход в магазин, терраса, площадка на солнце.">The day was shot in many places at many hours — a courtyard, a shop entrance, a terrace, a sunlit sports ground.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Грейд везде один: холодные тени, спокойная кожа, ничего не выбивается. Собрать день из разноосвещённых локаций в одну картинку — работа, которую не замечают, пока она не сделана плохо.">The grade is the same throughout: cool shadows, calm skin, nothing sticking out. Pulling a day of mismatched light into one image is work nobody notices until it is done badly.</dd>
-      </dl>
-      </div>
-    </div>
-
-  </div>
-</section>
 
 <!-- 08 ECOMMERCE -->
-<section class="wrap">
-  <div class="sec-head"><div class="sec-num">08</div><div>
-    <h2 data-ru="Отзыв клиента и вертикальные ролики">A customer testimonial and vertical cuts</h2>
-    <p class="sec-meta" data-ru="CosmicNootropic · e-commerce, добавки · английский">CosmicNootropic · e-commerce, supplements · English</p>
-  </div></div>
-  <div class="sec-intro">
-    <p data-ru="Интервью снято на камеру, продукта в кадре нет. Весь предметный ряд собран отдельно и вставлен туда, где о нём говорят.">The interview was filmed on camera and the product never appears in it. The entire object track was built separately and placed where the product is discussed.</p>
-  </div>
-    <div class="frags-head">
-    <p class="watch"><a href="https://youtu.be/yukcXSCaZhg" data-ru="Смотреть интервью целиком">Watch the full interview</a></p>
-  </div>
-  <div class="frags">
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/cn-0201.mp4" poster="media/cn-0201.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">02:01 – 02:17</div>
-      <h3 data-ru="Визуальный ряд собран с нуля">The visual track was built from scratch</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Упаковка, затем карточки с преимуществами, между ними — ночной стол с кружкой, часами и рассыпанными капсулами. Карточки въезжают в перспективе одна за другой.">The packaging, then benefit cards, and between them a night-time table with a mug, a clock and scattered capsules. The cards arrive one after another in perspective.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Шестнадцать секунд подряд зрителю нечего было бы рассматривать. Предметный ряд держит внимание там, где говорящая голова его теряет.">For sixteen straight seconds the viewer would have had nothing to look at. The object track holds attention where a talking head loses it.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Упаковка и предметная сцена сгенерированы, пар над кружкой добавлен и анимирован в After Effects, карточки собраны там же. Стилистика упаковки — по требованию клиента.">The packaging and the still-life are generated, the steam over the mug was added and animated in After Effects, and the cards were built there too. The packaging style was set by the client.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media vertical"><video src="media/cn-short1.mp4" poster="media/cn-short1.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">SHORT 01</div>
-      <h3 data-ru="Генеративный B-roll целиком">Generated B-roll, start to finish</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Вертикальный ролик, где каждый поддерживающий кадр за голосом — генерация.">A vertical cut in which every supporting shot behind the voice is generated.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Изображения сгенерированы, анимированы, затем сведены к одному грейду, чтобы последовательность читалась как одна работа.">Images generated, animated, then graded to one look so the sequence reads as a single piece.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media vertical"><video src="media/cn-short2.mp4" poster="media/cn-short2.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">SHORT 02</div>
-      <h3 data-ru="Та же система, другой сценарий">Same system, different script</h3>
-      <dl>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Для e-commerce ценность в том, чтобы выпустить следующий ролик и ещё один — на том же уровне. Меняются только сценарий и кадры.">For e-commerce the value is in being able to produce the next one, and the one after, at the same standard. Only the script and the shots change.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media vertical"><video src="media/cn-short3.mp4" poster="media/cn-short3.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">SHORT 03</div>
-      <h3 data-ru="Та же система, другой сценарий">Same system, different script</h3>
-      <dl>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Для e-commerce ценность в том, чтобы выпустить следующий ролик и ещё один — на том же уровне. Меняются только сценарий и кадры.">For e-commerce the value is in being able to produce the next one, and the one after, at the same standard. Only the script and the shots change.</dd>
-      </dl>
-      </div>
-    </div>
-
-  </div>
-</section>
 
 <!-- MOTION BLOCK -->
-<section class="wrap">
-  <div class="sec-head"><div class="sec-num">09</div><div>
-    <h2 data-ru="Моушн и генеративный визуал">Motion and generated visuals</h2>
-    <p class="sec-meta" data-ru="Отдельные фрагменты, без звука · на какую фразу сделан каждый">Individual fragments, no audio · the line each one was made for</p>
-  </div></div>
-  <div class="sec-intro">
-    <p data-ru="Здесь — только сама графика и анимация, вне контекста проектов.">Here it is just the graphics and animation, outside any project context.</p>
-  </div>
-    <div class="frags-head"></div>
-  <div class="frags">
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/mg-01.mp4" poster="media/mg-01.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">01</div>
-      <h3 data-ru="Коллажная анимация">Collage animation</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Рука с калькулятором, на табло слово BOOMING, вокруг разлетаются купюры, поверх — графики.">A hand holding a calculator reading BOOMING, banknotes flying around it, charts layered over the top.</dd>
-        <dt data-ru="На фразу">For the line</dt><dd>"The market is booming"</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Сгенерировано и анимировано в After Effects.">Generated and animated in After Effects.</dd>
-      </dl>
-      </div>
-    </div>
-
-        <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/mg-03.mp4" poster="media/mg-03.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">03</div>
-      <h3 data-ru="Хронология бизнеса">A business timeline</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Три этапа на одной оси, иконки в подсвеченных плашках, пунктир между ними.">Three stages on one axis, icons in lit panels, dotted lines between them.</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="История героя занимает полминуты речи. На оси она читается за две секунды и остаётся в голове до конца ролика.">The subject's story takes half a minute to tell. On an axis it reads in two seconds and stays with the viewer for the rest of the video.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Собрано и анимировано в After Effects.">Built and animated in After Effects.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/mg-04.mp4" poster="media/mg-04.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">04</div>
-      <h3 data-ru="Ключ">The key</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Ключ в центре, вокруг расходящиеся пунктирные окружности, за ними земной шар.">A key at the centre, dotted circles radiating outward, a globe behind them.</dd>
-        <dt data-ru="На фразу">For the line</dt><dd>"Let's expand in the country, then the region, and then try to go worldwide"</dd>
-        <dt data-ru="Зачем">Why</dt><dd data-ru="Круги расходятся от предмета наружу — тем же движением, каким расширяется бизнес в реплике спикера.">The circles expand outward from the object — the same movement the speaker describes for a business.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/mg-05.mp4" poster="media/mg-05.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">05</div>
-      <h3 data-ru="Города, которых нет в стоке">Cities that aren't in stock libraries</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Панорамы города на закате, движение транспорта, лёгкий ход камеры.">City panoramas at dusk, moving traffic, a light camera drift.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Сгенерировано и анимировано, приведено к общему грейду.">Generated, animated and matched to the overall grade.</dd>
-      </dl>
-      </div>
-    </div>
-
-    <div class="frag">
-      <div class="frag-media"><div class="media"><video src="media/mg-06.mp4" poster="media/mg-06.jpg" muted loop playsinline preload="metadata" controls></video></div></div>
-      <div class="frag-body"><div class="tc">06</div>
-      <h3 data-ru="Медицинский блок">A medical sequence</h3>
-      <dl>
-        <dt data-ru="На экране">On screen</dt><dd data-ru="Операционная и медицинское устройство в руке крупным планом.">An operating theatre and a medical device held up in close-up.</dd>
-        <dt data-ru="Сделано">Built</dt><dd data-ru="Сгенерировано и анимировано.">Generated and animated.</dd>
-      </dl>
-      </div>
-    </div>
-
-  </div>
-</section>
 
 <!-- STORY + PRE-EDIT -->
-<section class="wrap">
-  <div class="sec-head"><div class="sec-num">10</div><div>
-    <h2 data-ru="Как собирается длинная форма">How long-form gets built</h2>
-    <p class="sec-meta" data-ru="Документальный фильм и документ, который был до монтажа">A documentary film, and the document that came before the edit</p>
-  </div></div>
-  <div class="sec-intro">
-    <p data-ru="Обе работы ниже прошли через одну и ту же процедуру: сначала собирается структура на бумаге, и только потом открывается Premiere.">Both pieces below went through the same procedure: the structure is built on paper first, and only then does Premiere get opened.</p>
-  </div>
 
-  <div class="story">
-    <h3 data-ru="Фильм о матери и дочери, которая заметила первой">A film about a mother, and the daughter who noticed first</h3>
-    <p data-ru="Он открывается днём, когда женщина ударила коллегу, будучи уверенной, что тот её обокрал, и записками о пропажах, которые дочь находит приколотыми по всей квартире. Заканчивается тем, что сама мать, когда её спрашивают, счастлива ли она, отвечает, что никогда об этом не думала, — и перечисляет всё, что у неё есть.">It opens on the day a woman hit a colleague, certain he had robbed her, and on the notes about stolen things her daughter keeps finding pinned around the flat. It ends with the mother herself, asked whether she is happy, saying she has never thought about it — and then listing everything she has.</p>
-    <p data-ru="Этой структуры в исходниках не было. Она собрана из часов неразобранных интервью тем же способом, что описан ниже: я прочитал всё, отметил сильные фрагменты с таймкодами, выстроил главы и арку, выбрал цитаты и расставил точки перезахвата до того, как начал монтировать.">None of that structure existed in the footage. It came out of hours of unsorted interviews, built the same way as described below: I read everything, marked the strongest fragments with timecodes, built the chapters and the arc, chose the quotes and placed the re-engagement points before touching the edit.</p>
-    <p class="pull" data-ru="Работа с чужой настоящей семьёй означает, что монтаж не может взять лёгкую версию истории. Это ограничение и есть работа, а не помеха ей.">Working with someone's real family means the edit cannot take the easy version of the story. That constraint is the job, not an obstacle to it.</p>
-    <p class="watch"><a href="https://youtu.be/SNUqMMIkKvk" data-ru="Смотреть фильм целиком">Watch the full film</a></p>
-  </div>
+<section class="wrap noline first" id="sec-00">
+<div class="featured">
+<div class="eyebrow" data-ru="Начну с одного фрагмента">Start with one fragment</div>
+<h3 data-ru="«Представьте, что вы попали в тишину»" style="margin-top:14px;font-size:22px">"Imagine you fall into silence"</h3>
+<div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/silence.jpg" preload="metadata" src="media/silence.mp4"></video></div>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Наушники, мужчина в толпе, глаз крупно, лицо, которое ищет источник звука. Одна сцена без разрывов.">Headphones, a man in a crowd, an eye in close-up, a face searching for a sound that isn't there. One unbroken sequence.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Специалист просит зрителя представить себя на месте ребёнка с потерей слуха. Сцена не иллюстрирует эту просьбу, а выполняет её: зритель проходит через состояние сам.">The specialist asks the viewer to imagine being a child who cannot hear. The sequence doesn't illustrate that request — it carries it out: the viewer goes through the state himself.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Весь видеоряд сгенерирован и анимирован, саунд-дизайн собран под сцену — в эпизоде о потере слуха звук несёт основную нагрузку.">The entire visual track is generated and animated; the sound design was built for this scene — in an episode about hearing loss, sound carries the weight.</dd>
+</dl>
+</div>
+</section><section class="wrap" id="sec-01">
+<div class="sec-head"><div class="sec-num">01</div><div>
+<h2 data-ru="Самая покупаемая золотая монета в России">The most-bought gold coin in Russia</h2>
+<p class="sec-meta" data-ru="UVI Gold · коммерческий YouTube · монтаж, графика, композитинг">UVI Gold · commercial YouTube · editing, graphics, compositing</p>
+</div></div>
+<div class="sec-intro">
+<p data-ru="Ролик открывается не спикером, а данными: миллионы монет, десятки тонн золота — и переворот, что всё это не в хранилище центробанка, а на руках у людей.">The video opens on data rather than on the host: millions of coins, tonnes of gold — and the reversal that all of it is held by people, not in a central bank vault.</p>
+</div>
+<div class="frags-head">
+<p class="watch"><a data-ru="Смотреть ролик целиком" href="https://youtu.be/oxA-tPb7f64">Watch the full video</a></p>
+</div>
+<div class="frags">
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/coin-open.jpg" preload="metadata" src="media/coin-open.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">00:00 – 00:20</div>
+<h3 data-ru="Вступление">The opening</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Монеты летят из-за спины ведущего. Дальше — цифра на весь кадр поверх хранилища, затем фасад центрального банка расходится на слои, и следом та самая монета.">Coins fly out from behind the host. Then a figure fills the frame over a vault, the central bank facade separates into layers, followed by that same coin in close-up.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Золото хранится не в центробанке, а у людей. Фраза строится на отрицании — разрезанное здание сразу даёт зрителю образ вместо абстракции.">The gold is not held by the central bank but by people. The line is built on a negation — splitting the building immediately gives the viewer an image instead of an abstraction.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Композитинг и анимация в After Effects. В прорезях здания намеренно оставлена видимость альфа-канала.">Compositing and animation in After Effects. The alpha channel is deliberately left visible in the cuts through the building.</dd>
+</dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/coin-0128.jpg" preload="metadata" src="media/coin-0128.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">01:28</div>
+<h3 data-ru="Таймлайн">The timeline</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Год выпуска и первый тираж на горизонтальной оси.">The year of issue and the size of the first run on a horizontal axis.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="История монеты — место, где такие ролики обычно теряют зрителя. Визуал держит хронологию вместо голоса.">The coin’s history is where videos like this usually lose people. The visual carries the chronology instead of the voice.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Анимация целиком в After Effects.">Animated entirely in After Effects.</dd>
+</dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/coin-0235.jpg" preload="metadata" src="media/coin-0235.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">02:35 – 02:44</div>
+<h3 data-ru="Параллакс без склеек">Parallax with no cuts</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Клейма двух монетных дворов крупно, с параллаксом. Передний слой уходит, остаётся монета, следом – расшифровка сокращений.">The mint marks of two mints in close-up, with parallax. The front layer moves away, the coin remains, followed by the abbreviations spelled out.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Зритель успевает рассмотреть клейма, а потом получает подпись — в том же порядке, в каком объясняют.">The viewer gets to examine the marks first and read the labels second — the order in which explanation actually works.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Один непрерывный проход в After Effects, без монтажных стыков: движение, смена слоёв и появление текста внутри одного куска.">One continuous pass in After Effects with no edit points: movement, layer changes and text all stay inside one piece.</dd>
+</dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/coin-0454.jpg" preload="metadata" src="media/coin-0454.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">04:54</div>
+<h3 data-ru="Царапины на слитке">Scratches on the bar</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Поверхность золотого слитка с потёртостями и следами.">The surface of a gold bar with wear and marks.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Слиток в кадре — графика. Потёртости отличают объект от иконки: зритель принимает его за снятый предмет и не выпадает из сцены.">The bar is a graphic. The wear is what separates an object from an icon: the viewer takes it for a filmed thing and stays in the scene.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Фактура и блики собраны в After Effects под свет студии.">Texture and highlights built in After Effects.</dd>
+</dl>
+</div>
+</div>
+</div>
+</section><section class="wrap" id="sec-02">
+<div class="sec-head"><div class="sec-num">02</div><div>
+<h2 data-ru="Золото в 2025: покупать или ждать?">Gold in 2025: buy or wait?</h2>
+<p class="sec-meta" data-ru="UVI Gold · коммерческий YouTube · монтаж, графика, композитинг">UVI Gold · commercial YouTube · editing, graphics, compositing</p>
+</div></div>
+<div class="sec-intro">
+</div>
+<div class="frags-head">
+<p class="watch"><a data-ru="Смотреть ролик целиком" href="https://youtu.be/OVBcPx7nzIA">Watch the full video</a></p>
+</div>
+<div class="frags">
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/gold25-open.jpg" preload="metadata" src="media/gold25-open.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">00:00 – 00:20</div>
+<h3 data-ru="Вступление">The opening</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Часы во всю заднюю стену за спикером. Через четыре секунды из-за его спины появляются слитки — 20, 50, 100 и 1000 граммов. Ещё через три — реальный график цены за грамм.">A clock face across the back wall behind the speaker. Four seconds later, gold bars appear from behind him — 20, 50, 100 and 1000 grams. Three seconds after that, a real price-per-gram chart.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Спикер начинает с того, что за десять лет грамм подорожал вчетверо. Часы дают время, слитки — единицу, график — подтверждение цифры, которую иначе пришлось бы принимать на слово.">He opens by saying the price per gram quadrupled in ten years. The clock gives time, the bars give the unit, the chart gives proof of a figure the viewer would otherwise take on trust.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Композитинг в After Effects: часы и слитки вписаны в снятый кадр вручную, свет и глубина подобраны под сцену.">Compositing in After Effects: the clock and bars were placed into the filmed frame by hand, with light and depth matched to the scene.</dd>
+</dl>
+</div>
+</div>
+</div>
+</section><section class="wrap noline" id="sec-03">
+<div class="sec-head"><div class="sec-num">03</div><div>
+<h2 data-ru="Как на самом деле устроен бизнес в Саудовской Аравии">How business really works in Saudi Arabia</h2>
+<p class="sec-meta" data-ru="Connect Group · экспертный long-form · английский · 16 мин">Connect Group · expert long-form · English · 16 min</p>
+</div></div>
+<div class="sec-intro">
+<p data-ru="Качественного материала по Саудовской Аравии в открытом доступе почти нет — ни городов, ни людей, ни деловой среды. Всё пришлось искать, генерировать и оживлять вручную.">There is almost no usable stock footage of Saudi Arabia — not the cities, not the people, not the business environment. Everything had to be sourced, generated and animated by hand.</p>
+</div>
+<div class="frags-head">
+<p class="watch"><a data-ru="Смотреть ролик целиком" href="https://youtu.be/vXEGT889lis">Watch the full video</a></p>
+</div>
+<div class="frags">
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/ksa-1228.jpg" preload="metadata" src="media/ksa-1228.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">12:28</div>
+<h3 data-ru="Откуда берутся стереотипы">Where the stereotypes come from</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Красный фон, три плашки с иконками медиа. По мере перечисления каждая покрывается трещинами, со звуком.">A red field, three panels with media icons. As the speaker lists them, each cracks — with sound.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Спикер разбирает представления, которые не выдерживают проверки. Разбитая плашка передаёт его отношение точнее, чем формулировка.">He is dismantling assumptions that don't survive scrutiny. A cracked panel carries his attitude more precisely than the wording does.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Анимация в After Effects и саунд-дизайн.">Animation in After Effects and sound design.</dd>
+</dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/ksa-0129.jpg" preload="metadata" src="media/ksa-0129.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">01:29 · 01:51</div>
+<h3 data-ru="Оживлённые фотографии Эр-Рияда">Riyadh photographs, brought to life</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Городские панорамы с движением: транспорт, свет заката, лёгкое движение камеры.">City panoramas with motion: traffic, sunset light, a slow camera move.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Статичная фотография читается как заглушка. Движение задаёт ролику дорогой тон с первых секунд — впечатление о бюджете складывается до того, как спикер скажет что-то по существу.">A still photograph reads as a placeholder. Motion sets an expensive tone from the first seconds — the impression of budget forms before the speaker says anything of substance.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Фотографии анимированы нейросетями и приведены к общему покрасу.">Photographs animated with neural tools and matched to the overall grade.</dd>
+</dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/ksa-0000.jpg" preload="metadata" src="media/ksa-0000.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">00:00</div>
+<h3 data-ru="Флаг проходит сквозь кадр">A flag moves through the frame</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Спикер вырезан с фона, флаг идёт в глубине между ним и задником.">The speaker is keyed off the background; the flag travels in the space between him and the set.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Вырезание и композитинг в After Effects.">Keying and compositing in After Effects.</dd>
+</dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/ksa-0630.jpg" preload="metadata" src="media/ksa-0630.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">06:30</div>
+<h3 data-ru="Код, который успевают отсканировать">A code people can actually scan</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Ноутбук с записью консультации и объёмный QR-код рядом со спикером. Ноутбук уходит через прозрачность, код остаётся в кадре.">A laptop showing a recorded consultation and a dimensional QR code beside the speaker. The laptop fades out; the code stays in frame.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Зрителю нужно время достать телефон. Ноутбук отдаёт контекст и уходит, код держится до конца мысли.">The viewer needs time to reach for a phone. The laptop delivers context and leaves; the code holds until the point is finished.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="3D-сцена в After Effects.">3D scene in After Effects.</dd>
+</dl>
+</div>
+</div>
+</div>
+</section><section class="wrap" id="sec-04">
+<div class="sec-head"><div class="sec-num">04</div><div>
+<h2 data-ru="Пять ошибок при открытии счёта">Five mistakes when opening a bank account</h2>
+<p class="sec-meta" data-ru="Connect Group · экспертный ролик · русский">Connect Group · expert-led video · Russian</p>
+</div></div>
+<div class="sec-intro">
+<p data-ru="Весь ролик держится на разделённом экране: слева графика, справа спикер. Объяснение и ведущая в кадре одновременно, зрителю некогда отвлекаться, потому что визуальный ряд не прерывается.">The whole video runs on a split screen: graphics on the left, the speaker on the right. Explanation and the host stay on screen at the same time, giving the viewer no gap in the visual flow.</p>
+</div>
+<div class="frags-head">
+<p class="watch"><a data-ru="Смотреть ролик целиком" href="https://youtu.be/25Kplhl0I2k">Watch the full video</a></p>
+</div>
+<div class="frags">
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/mis-open.jpg" preload="metadata" src="media/mis-open.mp4"></video></div></div>
+<div class="frag-body">
+<div class="frag-part"><div class="tc">00:04</div>
+<h3 data-ru="Компания есть, счёта нет">A company, but no account</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Экран сравнения: выполненное и недостающее.">A comparison screen: what is complete and what is missing.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Ролик держится на разрыве: компанию открыли, а деньги принимать нечем.">The video runs on a gap: the company exists but there is nowhere to receive money.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Анимация собрана в After Effects, визуальный ряд сгенерирован.">Animation built in After Effects, visuals generated.</dd>
+</dl></div>
+<div class="frag-part"><div class="tc">00:13</div>
+<h3 data-ru="Одни и те же ошибки">The same mistakes, again and again</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Круговая стрелка поверх кадра с человеком, схватившимся за голову.">A circular arrow over a shot of a man holding his head.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Замкнутый круг — это и есть обещание ролика: ошибки повторяются.">The closed loop is the promise of the video: these mistakes repeat.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Split-screen анимация в After Effects.">Split-screen animation in After Effects.</dd>
+</dl></div>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/mis-0056.jpg" preload="metadata" src="media/mis-0056.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">00:56</div>
+<h3 data-ru="Кто стоит за банком">Who stands behind the bank</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Логотип банка, под ним два банка-учредителя.">A bank logo with its two founding banks below.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Логотипы вместо названий на слух закрывают вопрос доверия.">Logos instead of spoken names answer the trust question.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Анимация в After Effects + генеративный визуал на фоне.">Animation in After Effects + generated visuals in the background.</dd>
+</dl>
+</div>
+</div>
 
-  <div class="story">
-    <h3 data-ru="Тот же метод на другом проекте">The same method on another project</h3>
-    <p data-ru="Перед тем как открыть Premiere, я собираю пре-эдит: главы, отобранные цитаты с таймкодами, арку, точки перезахвата, пометки по музыке и тишине. Отдельно помечаю, что факт, а что моё решение, и какие цифры нужно сверить.">Before I open Premiere I build a pre-edit: chapters, selected quotes with timecodes, the arc, the re-engagement points, notes on music and silence. I mark separately what is fact, what is my judgement, and which figures still need checking.</p>
-    <div class="nums">
-      <div class="num"><b>95 → 21</b><span data-ru="минут разрозненной речи, сведённых в готовый фильм">minutes of unsorted speech into a finished film</span></div>
-      <div class="num"><b>15</b><span data-ru="глав в структуре">chapters in the structure</span></div>
-      <div class="num"><b>31</b><span data-ru="цитат, отобранных из расшифровки">quotes selected from the transcript</span></div>
-      <div class="num"><b>6</b><span data-ru="частей арки, с тремя точками перезахвата">parts in the arc, with three re-engagement points</span></div>
-    </div>
-    <div class="media" style="aspect-ratio:16/10;margin-top:26px"><img src="media/preedit.jpg" alt="Pre-edit document"></div>
-    <p data-ru="Там же живут ограничения. В этом проекте нельзя было показывать жену и дочь героя — вся линия семьи решена предметами: пустые качели, две чашки, детский рисунок, школьные ворота издали.">Constraints live in the same document. On this project the subject's wife and daughter could not appear on camera — the entire family thread is carried by objects: an empty swing, two cups, a child's drawing, school gates seen from a distance.</p>
-  </div>
-</section>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/mis-0453.jpg" preload="metadata" src="media/mis-0453.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">04:53 – 04:57</div>
+<h3 data-ru="Проверка на совпадение">The consistency check</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Пары значений с отметками: заявленная и внесённая сумма, страна клиентов и страна платежей.">Paired values with check marks: the declared and the deposited amount, the clients' country and the payments' country.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Пятая ошибка — расхождение между заявленным и документами.">The fifth mistake is a mismatch between what is declared and what the documents show.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Анимация в After Effects.">Animated in After Effects.</dd>
+</dl>
+</div>
+</div>
+</div>
+</section><section class="wrap" id="sec-05">
+<div class="sec-head"><div class="sec-num">05</div><div>
+<h2 data-ru="Открыть компанию в Дубае за 7 дней">Opening a company in Dubai in 7 days</h2>
+<p class="sec-meta" data-ru="Connect Group · пошаговый explainer · русский">Connect Group · step-by-step explainer · Russian</p>
+</div></div>
 
-</main>
+<div class="frags-head">
+<p class="watch"><a data-ru="Смотреть ролик целиком" href="https://youtu.be/cnskKt9QiLU">Watch the full video</a></p>
+</div>
+<div class="frags">
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/dxb-open.jpg" preload="metadata" src="media/dxb-open.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">00:00 – 00:24</div>
+<h3 data-ru="Вступление">The opening</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Башня с вывеской „Бизнес“ рядом с небоскрёбом – буквально строительство бизнеса. +3D-камера в каждой сцене">A tower with a “Business” sign beside a skyscraper — literally building a business. +3D camera in every scene</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Речь о деньгах, потерянных на посредниках. Сцены придают словам веса">The point is money lost to intermediaries. The scenes give the words more weight.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Изображения сгенерированы, затем через карту глубины превращены в 3D-mesh, а движение через 3D-камеру в After Effects">The images are generated, then converted through a depth map into a 3D mesh, with movement created by a 3D camera in After Effects.</dd>
+</dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/dxb-0157.jpg" preload="metadata" src="media/dxb-0157.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">01:57 – 02:00</div>
+<h3 data-ru="Вопрос второй и карта фризон">Question two and the free-zone map</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Титул со второй цифрой, следом карта города под наклоном: цветом выделены фризоны.">A title card with the number two, followed by a tilted city map with the free zones highlighted in colour.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Ролик обещал пошаговую инструкцию, и нумерованные титулы держат обещание на виду. Дальше спикер объясняет разницу между свободной зоной и материком: пока зоны не отмечены, это два слова, а на карте видно, что их десятки и разбросаны они по всему городу.">The video promised a step-by-step guide, and the numbered titles keep that promise visible. Then the speaker explains the difference between a free zone and the mainland: unmarked, that is two words; on the map you see there are dozens, scattered across the whole city.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Разметка и анимация в After Effects.">Mapping and animation in After Effects.</dd>
+</dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/dxb-0515.jpg" preload="metadata" src="media/dxb-0515.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">05:15 – 05:25</div>
+<h3 data-ru="Карта резидента">The resident ID</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Карточка появляется рядом со спикером и приближается на весь кадр.">The card appears beside the speaker and pushes in to fill the frame.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Документ, ради которого зритель и смотрит раздел.">This is the document the viewer is watching the section for.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="3D-вращение и приближение анимированы в After Effects.">3D rotation and push-in animated in After Effects.</dd>
+</dl>
+</div>
+</div>
+</div>
+</section><section class="wrap" id="sec-06">
+<div class="sec-head"><div class="sec-num">06</div><div>
+<h2 data-ru="Дети после кохлеарной имплантации">Children after cochlear implantation</h2>
+<p class="sec-meta" data-ru="Благотворительный фонд · серия из двух роликов · сквозные герои">Charity foundation · two-part series · recurring subjects</p>
+</div></div>
+<div class="sec-intro">
+<p data-ru="Серия для фонда: одни и те же дети проходят через оба ролика — сначала с нейропсихологом, затем с сурдопедагогом. Единый стиль на обе части.">A series for a foundation: the same children run through both videos — first with a neuropsychologist, then with a hearing-and-speech specialist. One style across both parts.</p>
+</div>
+<div class="frags-head">
+<p class="watch stack-links"><a data-ru="Нейропсихолог" href="https://youtu.be/A3EdlbmL2_A">Neuropsychologist</a><a data-ru="Почему ребёнок молчит" href="https://youtu.be/pWBREtNx04Q">Why a child stays silent</a></p>
+</div>
+<div class="frags">
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/prv-0017.jpg" preload="metadata" src="media/prv-0017.mp4"></video></div></div>
+<div class="frag-body"><div class="tc" data-ru="00:17 · нейропсихолог">00:17 · neuropsychologist</div>
+<h3 data-ru="Быстрое истощение ресурса">Rapid resource depletion</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Две батарейки рядом: одна заряжена, вторая пустая и потрёпанная.">Two batteries side by side: one charged, the other empty and worn.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Специалист говорит про постоянное напряжение нервной системы. Абстракция про ресурс становится предметом, который зритель считывает мгновенно.">The specialist is describing constant strain on the nervous system. An abstraction about resources becomes an object the viewer reads instantly.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Генерация и анимация.">Generated and animated.</dd>
+</dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/prv-0221.jpg" preload="metadata" src="media/prv-0221.mp4"></video></div></div>
+<div class="frag-body"><div class="tc" data-ru="02:21 · нейропсихолог">02:21 · neuropsychologist</div>
+<h3 data-ru="Разряженный повербанк">A dead power bank</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Повербанк с красным индикатором, из разъёма идёт дым.">A power bank with a red indicator, smoke rising from the port.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Ресурс тратится не на слух, а на попытку понять. Разряженное устройство на последнем издыхании даёт этому образ, который считывается без объяснений.">The resource is spent not on hearing but on trying to understand. A device on its last legs gives that an image that needs no explanation.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Устройство сгенерировано; появление, движение камеры и дым анимированы вручную в After Effects.">The device is generated; the entrance, the camera move and the smoke are animated by hand in After Effects.</dd>
+</dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/prv-1101.jpg" preload="metadata" src="media/prv-1101.mp4"></video></div></div>
+<div class="frag-body"><div class="tc" data-ru="11:01–11:14 · почему ребёнок молчит">11:01–11:14 · why a child stays silent</div>
+<h3 data-ru="Два сценария">Two scenarios</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Схема с развилкой: после диагноза два пути — ждать или заниматься.">A branching diagram: after diagnosis there are two paths — wait or start therapy.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Специалист разбирает частое заблуждение: что до операции заниматься не нужно. Развилка показывает обе ветки одновременно, поэтому выбор виден целиком, а не по очереди со слов.">The specialist is dismantling a common belief: that therapy can wait until after surgery. The fork shows both branches at once, so the choice is visible whole rather than in sequence.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Схема собрана и анимирована в After Effects. Тема тревожная, поэтому графика сдержанная: единственный акцент — цвет на двух вариантах решений.">The diagram was built and animated in After Effects. The subject is anxious, so the graphics stay restrained: the only accent is colour on the two possible decisions.</dd>
+</dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/prv-1342.jpg" preload="metadata" src="media/prv-1342.mp4"></video></div></div>
+<div class="frag-body"><div class="tc" data-ru="13:42–13:52 · нейропсихолог">13:42–13:52 · neuropsychologist</div>
+<h3 data-ru="Это нормально">This is normal</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Девушка на улице, ребёнок дома, ещё одна девушка, мужчина — все с имплантами, в обычной жизни. Один непрерывный блок.">A young woman on the street, a child at home, another woman, a man — all with implants, all in ordinary life. One unbroken block.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Финал снимает тревогу родителей: имплант показан не как медицинский прибор, а как деталь внешности. Разные возраст и внешность — это часть решения, чтобы зритель нашёл в кадре кого-то похожего на себя.">The ending eases parents’ anxiety: the implant is shown not as medical equipment but as part of someone’s appearance. Different ages and looks are part of the solution, so the viewer can find someone in the frame who feels familiar.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Весь видеоряд сгенерирован и анимирован.">The entire visual track is generated and animated.</dd>
+</dl>
+</div>
+</div>
+</div>
+</section><section class="wrap" id="sec-07">
+<div class="sec-head"><div class="sec-num">07</div><div>
+<h2 data-ru="Отзыв клиента и вертикальные ролики">A customer testimonial and vertical videos</h2>
+<p class="sec-meta" data-ru="CosmicNootropic · e-commerce, добавки · английский">CosmicNootropic · e-commerce, supplements · English</p>
+</div></div>
+<div class="sec-intro">
+<p data-ru="Продуктов, о которых идёт речь, в кадре нет. Весь предметный ряд собран и сгенерирован отдельно">The products being discussed are not in the footage. All product imagery was built and generated separately.</p>
+</div>
+<div class="frags-head">
+<p class="watch"><a data-ru="Смотреть интервью целиком" href="https://youtu.be/yukcXSCaZhg">Watch the full interview</a></p>
+</div>
+<div class="frags">
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/cn-0201.jpg" preload="metadata" src="media/cn-0201.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">02:01 – 02:17</div>
+<h3 data-ru="Визуальный ряд собран с нуля">The visual track was built from scratch</h3>
+<dl><dt data-ru="Сделано">Built</dt><dd data-ru="Упаковка и предметная сцена сгенерированы, пар над кружкой добавлен и анимирован в After Effects, карточки собраны там же. Визуальный тиль — по требованию клиента.">The packaging and object scene were generated, the steam over the mug was added and animated in After Effects, and the cards were built there too. The visual style was set by the client.</dd></dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media vertical"><video controls="" loop="" muted="" playsinline="" poster="media/cn-short1.jpg" preload="metadata" src="media/cn-short1.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">SHORT 01</div>
+<h3 data-ru="Полностью генеративный B-roll">Fully generated B-roll</h3>
+<dl><dt data-ru="Сделано">Built</dt><dd data-ru="Изображения сгенерированы в одной стилистике, чтобы лучше ощущалась целостность работы. Всё анимировано в After Effects">The images were generated in one visual style so the piece feels more cohesive. Everything was animated in After Effects.</dd></dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media vertical"><video controls="" loop="" muted="" playsinline="" poster="media/cn-short2.jpg" preload="metadata" src="media/cn-short2.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">SHORT 02</div>
+<h3 data-ru="Та же система, другой сценарий">Same system, different script</h3>
+<dl>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Для e-commerce ценность в том, чтобы выпустить следующий ролик и ещё один — на том же уровне. Меняются только сценарий и кадры.">For e-commerce the value is in being able to produce the next one, and the one after, at the same standard. Only the script and the shots change.</dd>
+</dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media vertical"><video controls="" loop="" muted="" playsinline="" poster="media/cn-short3.jpg" preload="metadata" src="media/cn-short3.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">SHORT 03</div>
+<h3 data-ru="Та же система, другой сценарий">Same system, different script</h3>
+<dl>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Для e-commerce ценность в том, чтобы выпустить следующий ролик и ещё один — на том же уровне. Меняются только сценарий и кадры.">For e-commerce the value is in being able to produce the next one, and the one after, at the same standard. Only the script and the shots change.</dd>
+</dl>
+</div>
+</div>
+</div>
+</section><section class="wrap" id="sec-08">
+<div class="sec-head"><div class="sec-num">08</div><div>
+<h2 data-ru="Моушн-графика и генерации">Motion graphics and AI-generated visuals</h2>
+<p class="sec-meta" data-ru="Отдельные фрагменты, без звука · на какую фразу сделан каждый">Individual fragments, no audio · the line each one was made for</p>
+</div></div>
+<div class="sec-intro">
+<p data-ru="Здесь — только сама графика и анимация, вне контекста проектов.">Here it is just the graphics and animation, outside any project context.</p>
+</div>
+<div class="frags-head"></div>
+<div class="frags">
 
-<footer class="wrap">
-  <div class="contact" style="margin-top:0">
-    <span><a href="https://serzhmesilov.tilda.ws">serzhmesilov.tilda.ws</a></span>
-  </div>
-</footer>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/mg-03.jpg" preload="metadata" src="media/mg-03.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">03</div>
+<h3 data-ru="Хронология бизнеса">A business timeline</h3>
+
+<p data-ru="История героя занимает полминуты речи. На экране она читается мгновенно и остаётся в голове до конца ролика. Собрано и анимировано в After Effects.">The subject’s story takes half a minute of speech. On screen it reads instantly and stays in mind through the end of the video. Built and animated in After Effects.</p></div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/mg-04.jpg" preload="metadata" src="media/mg-04.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">04</div>
+<h3 data-ru="Ключ">The key</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Ключ в центре, вокруг расходящиеся пунктирные окружности, за ними земной шар.">A key at the centre, dotted circles radiating outward, a globe behind them.</dd>
+<dt data-ru="На фразу">For the line</dt><dd>"Let's expand in the country, then the region, and then try to go worldwide"</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Круги расходятся наружу как расширяется бизнес в повествовании.">The circles expand outward as the business expands in the story.</dd>
+</dl>
+</div>
+</div><div class="frag"><div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/kvantorium-vfx.jpg" preload="metadata" src="media/kvantorium-vfx.mp4"></video></div></div><div class="frag-body"><div class="tc">VFX</div><h3 data-ru="Ролик для Кванториума">Kvatorium video</h3><div class="case-kicker" data-ru="VFX Breakdown">VFX Breakdown</div><p data-ru="Небольшой шоурил по композитингу в After Effects: маскинг и отделение ведущего, замена экранов и окружения, сборка финального кадра.">A short compositing reel in After Effects: masking and separating the presenter, replacing screens and environment, and assembling the final shot.</p></div></div><div class="frag"><div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/mada-card.jpg" preload="metadata" src="media/mada-card.mp4"></video></div></div><div class="frag-body"><div class="tc">MADA</div><h3 data-ru="MADA Card">MADA Card</h3><div class="case-kicker" data-ru="Продукта не было в кадре">The product was not in the footage</div><p data-ru="Футажей с MADA Card почти нет в открытом доступе — только фотографии и графика. Карта сгенерирована и анимирована с нуля.">There is almost no MADA Card footage publicly available — only photographs and graphics. The card was generated and animated from scratch.</p></div></div>
+
+
+</div>
+</section><section class="wrap" id="sec-09">
+<div class="sec-head"><div class="sec-num">09</div><div>
+<h2 data-ru="День на типичном рационе россиянина">A day on a typical Russian diet</h2>
+<p class="sec-meta" data-ru="Влог · канал о здоровье, 730 тыс. подписчиков · 26 мин">Vlog · health channel, 730K subscribers · 26 min</p>
+</div></div>
+<div class="sec-intro">
+<p data-ru="День от первого лица: супермаркет, завтрак дома, кофейня с живыми людьми в кадре, фастфуд, тренировка на улице, ужин. Двадцать шесть минут держатся на темпе повествования — ровном ходе от блока к блоку без провисаний.">A first-person day: supermarket, breakfast at home, a coffee shop with real people in frame, fast food, an outdoor workout, dinner. Twenty-six minutes are held by the pacing — an even move from block to block with no slack.</p>
+</div>
+<div class="frags-head">
+<p class="watch"><a data-ru="Смотреть ролик целиком" href="https://youtu.be/eXA7Qt-TkgA">Watch the full video</a></p>
+</div>
+<div class="frags">
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/vlog-0010.jpg" preload="metadata" src="media/vlog-0010.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">00:00 – 00:20</div>
+<h3 data-ru="Вспышки из будущего">Flashes from the future</h3>
+<dl>
+<dt data-ru="На экране">On screen</dt><dd data-ru="Оверлей видоискателя поверх кадров с завтраком дома, из фастфуда, с бургером, с круассаном и кофе на улице и с тренировки.">A viewfinder overlay over shots of breakfast at home, fast food, a burger, a croissant and coffee outside, and the workout.</dd>
+<dt data-ru="Зачем">Why</dt><dd data-ru="Кадры тизерят события, которые произойдут дальше в ролике, и сразу задают зрителю маршрут по выпуску.">The shots tease events that will happen later in the video and immediately give the viewer a route through the episode.</dd>
+</dl>
+</div>
+</div>
+<div class="frag">
+<div class="frag-media"><div class="media"><video controls="" loop="" muted="" playsinline="" poster="media/vlog-grade.jpg" preload="metadata" src="media/vlog-grade.mp4"></video></div></div>
+<div class="frag-body"><div class="tc">—</div>
+<h3 data-ru="Один день, одна картинка">One day, one look</h3>
+<dl>
+<dt data-ru="Съёмка">Shot</dt><dd data-ru="День снят в куче мест и в разное время — двор, вход в магазин, терраса, площадка на солнце.">The day was shot in many places at many hours — a courtyard, a shop entrance, a terrace, a sunlit sports ground.</dd>
+<dt data-ru="Сделано">Built</dt><dd data-ru="Покрас везде один: холодные тени, ничего не выбивается. Привести день из разноосвещённых локаций к одному цвету — работа, которую не замечают, пока она не сделана плохо.">The grade stays consistent: cool shadows, nothing sticks out. Bringing a day shot under different lighting into one colour language is work nobody notices until it is done badly.</dd>
+</dl>
+</div>
+</div>
+</div>
+</section><section class="wrap" id="sec-10">
+<div class="sec-head"><div class="sec-num">10</div><div>
+<h2 data-ru="Как собирается long-form">How long-form is built</h2>
+<p class="sec-meta" data-ru="Документальный фильм и документ, который был до монтажа">A documentary film, and the document that came before the edit</p>
+</div></div>
+<div class="sec-intro">
+<p data-ru="Обычно работы проходят через одну и ту же процедуру: сначала структура на бумаге, и только потом открывается Premiere.">The work usually follows the same procedure: structure on paper first, and only then Premiere.</p>
+</div>
+<div class="story">
+<h3 data-ru="Документальный фильм о деменции">A documentary about dementia</h3><p data-ru="Героиня — женщина с деменцией, о которой рассказывает её собственная дочь. История открывается на бытовом эпизоде, финал — на прямом вопросе к героине, счастлива ли она сейчас. Между ними арка от детства, кандидатской, страшной аварии до борьбы с болезнью.">The subject is a woman with dementia, whose story is told by her own daughter. The film opens on a domestic episode and ends on a direct question to the subject: whether she is happy now. Between them is an arc from childhood and a PhD, through a terrible accident, to the fight with the illness.</p><p data-ru="Этой структуры в исходниках не было. Она собрана из часов неразобранных интервью тем же способом, что описан ниже: я читал/слушал всё, отмечал сильные фрагменты с таймкодами, выстраивал главы и арку, выбирал цитаты и расставлял рехуки до того, как начал монтировать.">That structure was not present in the raw material. It was built from hours of unsorted interviews using the same method described below: I read/listened to everything, marked strong fragments with timecodes, built chapters and the arc, selected quotes, and placed re-hooks before I started editing.</p>
+
+
+<div class="media" style="margin-top:20px"><video controls="" loop="" muted="" playsinline="" poster="media/dementia.jpg" preload="metadata" src="media/dementia.mp4"></video></div><p class="watch"><a data-ru="Смотреть фильм целиком" href="https://youtu.be/SNUqMMIkKvk">Watch the full film</a></p>
+</div>
+<div class="story">
+<h3 data-ru="Тот же метод на другом проекте">The same method on another project</h3>
+<p data-ru="Перед тем как открыть Premiere, я собираю структуру: главы, отобранные цитаты с таймкодами, арку, рехуки, пометки по музыке и тишине. Отдельно отделяю факты от суждений и помечаю, какие цифры нужно сверить.">Before I open Premiere, I build the structure: chapters, selected quotes with timecodes, the arc, re-hooks, notes on music and silence. I keep facts separate from judgements and flag which figures still need checking.</p>
+<div class="nums">
+<div class="num"><b>95 → 21</b><span data-ru="минут исходников собраны в готовый фильм">minutes of source material assembled into a finished film</span></div>
+<div class="num"><b>15</b><span data-ru="глав в структуре">chapters in the structure</span></div>
+<div class="num"><b>31</b><span data-ru="цитата отобрана из транскрипта">quote selected from the transcript</span></div>
+<div class="num"><b>6</b><span data-ru="частей арки, с тремя рехуками между ними">parts in the arc, with three re-hooks between them</span></div>
+</div>
+<div class="media" style="aspect-ratio:16/10;margin-top:26px"><img alt="Pre-edit document" src="media/preedit.jpg"/></div><p class="media-caption" data-ru="Фрагмент анонимизированной версии.">Fragment from an anonymized version.</p>
+<p data-ru="Спикер просил не показывать жену и дочь. Соответственно, всю линию семьи решено иллюстрировать через предметы: пустые качели, две чашки, рисунок, школьные ворота.">The subject asked that his wife and daughter not appear. The entire family thread is therefore carried by objects: an empty swing, two cups, a drawing, school gates.</p>
+</div>
+</section></main><footer class="wrap">
+<div class="contact" style="margin-top:0">
+<span><a href="https://serzhmesilov.tilda.ws">serzhmesilov.tilda.ws</a></span>
+</div>
+</footer></div>
+
 
 <script>
+
+/* --- активный пункт оглавления --- */
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[data-target]'));
+  var map = {}; links.forEach(function(a){ map[a.getAttribute('data-target')] = a; });
+  function setActive(id){ links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-target')===id); }); }
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function(entries){
+      var visible = entries.filter(function(e){ return e.isIntersecting; }).sort(function(a,b){ return a.boundingClientRect.top-b.boundingClientRect.top; });
+      if (visible.length) setActive(visible[0].target.id);
+    }, {rootMargin:'-70px 0px -65% 0px', threshold:[0,0.01]});
+    document.querySelectorAll('main > section[id]').forEach(function(s){ obs.observe(s); });
+  } else if (links.length) { setActive(links[0].getAttribute('data-target')); }
+})();
+
 /* --- карусели --- */
 (function(){
   document.querySelectorAll('.frags').forEach(function(box){
@@ -820,6 +753,5 @@
   });
 })();
 </script>
-
 </body>
 </html>
